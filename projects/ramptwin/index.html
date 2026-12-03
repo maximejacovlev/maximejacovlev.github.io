@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RampTwin — Maxime Jacovlev</title>
+<meta name="description" content="Simulation-driven design of a modular skate ramp: laminated-plate FEM verified against 3D, landing dynamics, lifetime reliability and a Gaussian-process digital twin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28h26M29 28V6Q29 28 6 28' fill='none' stroke='%23e0531f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap wide">
+<a class="crumb" href="../../">← Maxime Jacovlev</a>
+<header class="poster-h">
+  <div class="label mono" style="color:var(--accent);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase">Project · Personal · Dec 2026</div>
+  <h1>RampTwin: simulation-driven design of a modular skate ramp</h1>
+  <p class="sub">A 1.2 m quarter pipe, designed the way I would like to design hardware: parametric CAD in code, a chain of verified models from 1D beams to a 3D solid with every veneer meshed, landing dynamics, lifetime reliability, and a digital twin that answers in under a millisecond.</p>
+  <div class="links">
+    <a class="btn primary" href="#twin">Try the twin ↓</a>
+    <a class="btn" href="ramptwin-report.pdf">Paper (PDF)</a>
+    <a class="btn" href="https://github.com/maximejacovlev/ramptwin">Code, CAD &amp; data</a>
+  </div>
+  <div class="kpis big">
+    <div class="kpi"><b>1,161</b><span>full-physics simulations (FEM + landing + reliability)</span></div>
+    <div class="kpi"><b>−8&nbsp;% / −9&nbsp;%</b><span>mass / wood vs a conventional build, at equal reliability</span></div>
+    <div class="kpi"><b>R² 0.997</b><span>twin vs physics on 300 held-out designs</span></div>
+    <div class="kpi"><b>0.7&nbsp;ms</b><span>per design, vs seconds for the physics</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="figs">
+    <figure><img src="fig/cad_recommended.png" alt="Recommended ramp render"><figcaption><b>The recommended design</b>, generated from its parameters with CadQuery: 21 mm yellow-birch deck, 2x6 studs every 375 mm, two ribs, steel coping. Exported as STEP, STL and a 1:1 DXF rib template.</figcaption></figure>
+    <figure><img src="fig/cad_recommended_frame.png" alt="Ramp frame with deck hidden"><figcaption><b>The frame, deck hidden.</b> Near the bottom, where the ribs get too shallow, studs are laid flat or cut down so the spacing stays the same. A cut list and bill of materials come out of the same script.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Method</h2>
+  <ol class="steps">
+    <li><b>Loads from the literature.</b> An ollie landing peaks at 4.74 ± 0.46 body weights (Frederick et al., 2006). The skater is a body on a leg spring, coupled to the deck's vibration modes.</li>
+    <li><b>A verification pyramid.</b> 1D beam vs textbook (0.000 %), 2D laminated-plate FEM vs the Navier series (0.02 % deflection, 0.21 % stress), then a 3D solid with every ply meshed.</li>
+    <li><b>The 3D model caught a real error.</b> Rolling shear in the cross plies makes the deck 10.5 % softer than plate theory, and up to 71 % on a spruce deck the first optimisation had picked. I trained a correction on 120 deck panels run in both 3D and 2D (held-out error 0.4 %), and re-ran the whole design chain with it.</li>
+    <li><b>Lifetime reliability, not a safety factor.</b> Probability of failure over 150,000 landings, combining wood-strength scatter (Wood Handbook), drop height, skater mass and leg stiffness; fatigue with Miner's rule.</li>
+    <li><b>A digital twin.</b> A Gaussian process trained by active learning (the twin chooses its next simulations), compared against gradient boosting.</li>
+    <li><b>Optimisation.</b> NSGA-II over species, thickness, stud size and spacing, then a screen of all 3,780 purchasable combinations in seconds, with the best candidates re-checked by the full physics.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec">Results</h2>
+  <div class="scroll-x" style="margin-bottom:20px">
+  <table class="t">
+    <tr><th>Design</th><th>Mass</th><th>Wood</th><th>β (target 3.8)</th><th>Deflection (limit 3 mm)</th></tr>
+    <tr><td>Conventional — 18 mm birch, 2x4 studs every 200 mm, 3 ribs</td><td class="n">119.6 kg</td><td class="n">175 L</td><td class="n">4.9</td><td class="n">1.07 mm</td></tr>
+    <tr class="win"><td><b>Recommended</b> — 21 mm birch, 2x6 studs every 375 mm, 2 ribs</td><td class="n"><b>109.4 kg</b></td><td class="n"><b>159 L</b></td><td class="n"><b>5.0</b></td><td class="n">2.34 mm</td></tr>
+    <tr><td>Lightest meeting the target — 24 mm yellow-poplar</td><td class="n">103.0 kg</td><td class="n">171 L</td><td class="n">4.1</td><td class="n">—</td></tr>
+  </table>
+  </div>
+  <div class="figs">
+    <figure class="full"><img src="fig/fig_pareto.png" alt="Pareto front"><figcaption><b>Mass vs reliability.</b> Pareto fronts predicted by the twin for each species, with designs re-checked by the full physics (circles). The recommended design matches the conventional build's reliability for 8 % less mass. The lightest design that meets the target is not recommended: if real plywood is only slightly weaker than clear wood, it falls below the target first (strength knock-down 0.96 vs 0.82).</figcaption></figure>
+    <figure><img src="fig/fig_verification.png" alt="Verification"><figcaption><b>Verification.</b> Plate FEM converging to the Navier solution; the 3D solid showing the rolling-shear gap, which closes when shear is made rigid; modal truncation.</figcaption></figure>
+    <figure><img src="fig/fig_shear_correction.png" alt="Shear correction"><figcaption><b>The 3D-calibrated shear correction</b>, learned on 120 deck panels and applied to every design evaluation.</figcaption></figure>
+    <figure><img src="fig/impact.gif" alt="Landing animation"><figcaption><b>A landing, simulated.</b> The skater on a leg spring, coupled to the deck's modes. The deck is stiff enough that the dynamic amplification is effectively 1.00.</figcaption></figure>
+    <figure><img src="fig/fig_modes.png" alt="Vibration modes"><figcaption><b>Vibration modes of the deck.</b> The recommended deck rings lower (243 Hz vs 704 Hz): the physics behind a ramp that “sounds hollow”.</figcaption></figure>
+    <figure><img src="fig/fig_parity.png" alt="Surrogate parity"><figcaption><b>Twin vs physics</b> on 300 held-out designs: Gaussian process R² 0.997 and 99.7 % correct safe/unsafe calls (gradient boosting: 0.987, 99.3 %).</figcaption></figure>
+    <figure><img src="fig/fig_active_learning.png" alt="Active learning"><figcaption><b>Active learning vs random sampling.</b> At 380 simulations, error near the safety target is 0.09 vs 0.14. It is worse far from the target, which is the trade-off.</figcaption></figure>
+    <figure class="full"><img src="fig/fig_sensitivity.png" alt="Sensitivity"><figcaption><b>What could change the conclusion:</b> strength knock-down, number of landings, drop height and strength scatter.</figcaption></figure>
+  </div>
+</section>
+
+<section id="twin">
+  <h2 class="sec">Interactive twin</h2>
+  <p>Pick a species, a deck thickness, a stud size and spacing: the Gaussian process answers instantly, with its own uncertainty.</p>
+  <div class="embed"><iframe src="twin.html" title="RampTwin" loading="lazy"></iframe></div>
+  <p class="mono" style="font-size:13px"><a href="twin.html">Open full screen ↗</a></p>
+</section>
+
+<section>
+  <h2 class="sec">Limits</h2>
+  <ul class="plain">
+    <li>Reliability uses clear-wood strength from the USDA Wood Handbook: it is not a certification. The comparison (as safe as a conventional build, but lighter) is the claim that holds.</li>
+    <li>Leg stiffness, drop-height distribution and the usage scenario are stated assumptions. Cost is represented by wood volume, not euros.</li>
+    <li>Not modelled: screws, moisture, the riding surface, rolling-shear failure. The 3D peak stress right under the wheel is about 12 % above the plate value.</li>
+  </ul>
+  <div class="callout"><b>How it was built.</b> Python (NumPy, SciPy, scikit-fem, scikit-learn, pymoo, CadQuery), with an AI coding assistant. Every input is sourced to a table and page in <a href="https://github.com/maximejacovlev/ramptwin/blob/main/docs/sources.md">docs/sources.md</a>, every number to the script that produced it, and one command regenerates everything.</div>
+</section>
+
+<footer>© 2026 Maxime Jacovlev · <a href="../../">home</a> · <a href="../who-accepts/">next project: Who Accepts? →</a></footer>
+</div>
+<nav class="nav" aria-label="Pages"><a href="../../">Home</a><a href="#twin">Twin</a><a href="ramptwin-report.pdf">Paper</a><a class="go" href="https://github.com/maximejacovlev/ramptwin">Code</a></nav>
+</body>
+</html>
