@@ -82,7 +82,7 @@ p.lead{font-size:18px;color:var(--ink-2);max-width:720px}
 
 /* nav pill */
 .nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;padding:5px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--rule);border-radius:999px;box-shadow:var(--shadow);z-index:10}
-.nav a{font-size:12.5px;padding:7px 12px;border-radius:999px;color:var(--ink-2);border:0}
+.nav a{font-size:12.5px;padding:7px 12px;white-space:nowrap;border-radius:999px;color:var(--ink-2);border:0}
 .nav a:hover{background:var(--paper-2);color:var(--ink)}
 .nav a.go{background:var(--ink);color:var(--paper)}
 footer{padding:40px 0 110px;color:var(--muted);font:13px "IBM Plex Mono",monospace}
