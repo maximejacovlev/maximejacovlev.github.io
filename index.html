@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxime Jacovlev</title>
+<meta name="description" content="Maxime Jacovlev — mechanical engineer (Arts et Métiers). Simulation, digital twins and data, from skate ramps to sales funnels.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28h26M29 28V6Q29 28 6 28' fill='none' stroke='%23e0531f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+<header class="hero" id="top">
+  <svg class="ramp-svg" viewBox="0 0 230 170" aria-hidden="true">
+    <defs><path id="arc" d="M20 150 L60 150 Q190 150 190 30"/></defs>
+    <g fill="none" stroke="var(--ink)" stroke-width="2">
+      <path d="M20 150 L60 150 Q190 150 190 30 L190 22 L214 22 L214 150 Z" fill="var(--card)"/>
+      <path d="M100 150V118M140 150V92M170 150V58M60 150V150" stroke="var(--rule)" stroke-dasharray="3 4"/>
+      <path d="M186 22h32" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle r="6" fill="var(--accent)"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"><mpath href="#arc"/></animateMotion></circle>
+    <text x="20" y="166" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--muted)">h = 1.2 m · target β ≥ 3.8</text>
+  </svg>
+  <h1>Maxime<br>Jacovlev<span class="cursor"></span></h1>
+  <p class="tag">Mechanical engineer · simulation, digital twins &amp; data</p>
+  <dl class="facts">
+    <dt>Schools</dt><dd>Arts et Métiers (ENSAM) · Classes préparatoires PTSI/PT, Lycée Newton</dd>
+    <dt>Focus</dt><dd>Finite elements · Reliability · Surrogate models · Applied ML</dd>
+    <dt>Now</dt><dd>Founder @ <a href="#exp">Orbit</a> — B2B outreach engine for scale-ups</dd>
+    <dt>Projects</dt><dd><a class="chip hot" href="projects/ramptwin/">RampTwin · digital twin of a skate ramp</a><a class="chip hot" href="projects/who-accepts/">Who Accepts? · funnel twin on 2,559 real invitations</a></dd>
+  </dl>
+</header>
+
+<section id="about">
+  <h2 class="sec">About</h2>
+  <p class="lead">At sixteen I wanted to build skateparks. I trained as a mechanical engineer at Arts et Métiers, then took a detour through finance and startups, and I now run Orbit, a B2B outreach agency.</p>
+  <p>Both projects below follow the same loop: <b>model the system, simulate many possibilities, learn from the results, then optimize</b>. One is a wooden quarter pipe, verified from 1D beams up to a 3D model with every veneer meshed. The other is a real sales funnel, validated forward in time on weeks the model had never seen. I report what works, and also what does not.</p>
+  <p class="quote">“All models are wrong, but some are useful.”<small>George E. P. Box</small></p>
+</section>
+
+<section id="proj">
+  <h2 class="sec">Projects</h2>
+
+  <article class="proj">
+    <a class="media" href="projects/ramptwin/" style="border-bottom:0"><img src="projects/ramptwin/fig/cad_recommended.png" alt="Rendered CAD of the optimized quarter pipe"></a>
+    <div class="body">
+      <div class="kicker">Simulation · FEM · Reliability · Gaussian processes</div>
+      <h3>RampTwin — simulation-driven design of a skate ramp</h3>
+      <p>Parametric CAD in code, laminated-plate finite elements checked against a full 3D model, landing dynamics, lifetime reliability, and a Gaussian-process twin that answers in under a millisecond.</p>
+      <div class="kpis" id="ramp-kpis">
+        <div class="kpi"><b>1,161</b><span>full-physics simulations</span></div>
+        <div class="kpi"><b>−8&nbsp;%</b><span>mass vs conventional, same reliability</span></div>
+        <div class="kpi"><b>0.7&nbsp;ms</b><span>per design with the twin</span></div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="projects/ramptwin/">Poster page →</a>
+        <a class="btn" href="projects/ramptwin/twin.html">Try the twin</a>
+        <a class="btn" href="https://github.com/maximejacovlev/ramptwin">Code</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <a class="media" href="projects/who-accepts/" style="border-bottom:0"><img src="projects/who-accepts/fig/survival_km.png" alt="Kaplan-Meier acceptance curves"></a>
+    <div class="body">
+      <div class="kicker">Survival analysis · Forward-validated ML · Monte Carlo</div>
+      <h3>Who Accepts? — a digital twin of a B2B outreach funnel</h3>
+      <p>2,559 real LinkedIn invitations from Orbit's campaigns. What drives acceptance, why it cannot be predicted person by person, and a twin that forecast six unseen weeks within 1 %.</p>
+      <div class="kpis">
+        <div class="kpi"><b>332 / 329</b><span>forecast vs observed acceptances, 6 unseen weeks</span></div>
+        <div class="kpi"><b>0.46</b><span>odds ratio, C-suite vs managers</span></div>
+        <div class="kpi"><b>2×</b><span>replies from doubling volume</span></div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="projects/who-accepts/">Poster page →</a>
+        <a class="btn" href="projects/who-accepts/twin.html">Try the twin</a>
+        <a class="btn" href="https://github.com/maximejacovlev/who-accepts">Code</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="exp">
+  <h2 class="sec">Experience</h2>
+  <ul class="tl">
+    <li><div class="when">2026 — now</div><h4>Founder <em>@ Orbit, Paris</em></h4><p>B2B growth agency. Built the outbound engine end to end: targeting, CRM, LinkedIn and email sequences, and AI-drafted messages approved by the client through a Telegram bot. Two B2B clients; four enterprise opportunities brought to the demo stage in a single week.</p></li>
+    <li><div class="when">Jun 2025 — now</div><h4>Growth &amp; Brand <em>@ Cirkles, Paris</em></h4><p>Fraud-prevention fintech. Website and brand identity, industry events, B2B acquisition strategy.</p></li>
+    <li><div class="when">Jul — Dec 2025</div><h4>Financial Analyst Intern <em>@ Bpifrance, Paris</em></h4><p>Assessed funding applications from 17 startups and SMEs (deeptech, SaaS, industrial); due diligence and business-plan stress tests.</p></li>
+    <li><div class="when">Aug 2024 — Jan 2025</div><h4>Financial Audit Intern <em>@ EY, Paris</em></h4><p>Audit procedures for large industrial and transport groups, while completing an engineering course in the evenings.</p></li>
+    <li><div class="when">Jun — Jul 2024</div><h4>Assistant to the CEO <em>@ ITDS, Warsaw</em></h4><p>Prepared the company's entry into the French market.</p></li>
+    <li><div class="when">2022 — 2025</div><h4>Diplôme d'Ingénieur <em>@ Arts et Métiers, Lille &amp; Paris</em></h4><p>Mechanical &amp; industrial engineering, master's level. First place in the Lille-area round of a student entrepreneurship competition.</p></li>
+    <li><div class="when">2020 — 2022</div><h4>Classes préparatoires PTSI/PT <em>@ Lycée Newton, Clichy</em></h4><p>Two intensive years of mathematics, physics and engineering science; top-ranked student of my class admitted to Arts et Métiers.</p></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2 class="sec">Contact</h2>
+  <p class="lead">Questions about the models, or want to argue about plywood? <a href="mailto:maxime.jacovlev@gmail.com">maxime.jacovlev@gmail.com</a></p>
+</section>
+
+<footer>© 2026 Maxime Jacovlev · built with an AI coding assistant, checked by hand</footer>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#about">About</a><a href="#proj">Projects</a><a href="#exp">Exp</a><a class="go" href="#contact">Say hi</a>
+</nav>
+</body>
+</html>

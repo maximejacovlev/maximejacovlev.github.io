@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Accepts? — Maxime Jacovlev</title>
+<meta name="description" content="Modeling and simulating a B2B LinkedIn outreach funnel on 2,559 real invitations: survival analysis, forward-validated ML and a Monte Carlo digital twin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28h26M29 28V6Q29 28 6 28' fill='none' stroke='%23e0531f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap wide">
+<a class="crumb" href="../../">← Maxime Jacovlev</a>
+<header class="poster-h">
+  <div class="label mono" style="color:var(--accent);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase">Project · Orbit · Dec 2026</div>
+  <h1>Who Accepts? Modeling and simulating a B2B outreach funnel</h1>
+  <p class="sub">2,559 real LinkedIn invitations sent for two client campaigns (108 target companies, Aug → Dec 2026). Which levers change how many people end up in a conversation, and which only look like they do?</p>
+  <div class="links">
+    <a class="btn primary" href="#twin">Try the twin ↓</a>
+    <a class="btn" href="who-accepts-report.pdf">Paper (PDF)</a>
+    <a class="btn" href="https://github.com/maximejacovlev/who-accepts">Code &amp; data</a>
+  </div>
+  <div class="kpis big">
+    <div class="kpi"><b>30.0&nbsp;%</b><span>accepted within 21 days [28.0–32.0]</span></div>
+    <div class="kpi"><b>69&nbsp;%</b><span>will never accept (mixture-cure model)</span></div>
+    <div class="kpi"><b>0.62</b><span>held-out AUC — vs 0.61 knowing only the client</span></div>
+    <div class="kpi"><b>332 / 329</b><span>twin forecast vs observed, 6 unseen weeks</span></div>
+  </div>
+</header>
+
+<section>
+  <h2 class="sec">The question</h2>
+  <p class="lead">Out of every hundred people Orbit invites, fewer than one ends up replying. There are only 16 replies in the data, far too few to model honestly, so I modeled the step before: <b>who accepts the connection request, and how fast</b>. Then I built a twin of the whole funnel to ask what actually moves the number of conversations.</p>
+  <figure><img src="fig/eda_funnel.png" alt="Funnel from invitations to replies"><figcaption><b>The funnel.</b> Invitations → acceptances → follow-up messages → replies. Acceptance is the large, measurable step; replies are reported only as rates with exact intervals (3.0 % [1.4–5.5] per message).</figcaption></figure>
+</section>
+
+<section>
+  <h2 class="sec">Method</h2>
+  <ol class="steps">
+    <li><b>Read-only export, pseudonymized in SQL.</b> Hashed identifiers; no names, e-mails, URLs, cities or message texts ever left the database. Job titles were turned into categories locally (seniority, function, language), then dropped. Published data are k-anonymous (k = 5).</li>
+    <li><b>Leakage audit.</b> The CRM score and “lost” status are updated <i>after</i> acceptance; every contact with a positive score had accepted. Both were excluded: with them, the AUC would have been nearly perfect, and meaningless.</li>
+    <li><b>Censoring handled twice.</b> A 21-day acceptance window for classification (recent invitations excluded), and survival analysis on everything: Kaplan–Meier, a mixture-cure Weibull model and a Cox model stratified by client, with proportional-hazards checks.</li>
+    <li><b>Models validated forward in time.</b> Logistic regression (company-clustered odds ratios, Holm correction over 42 coefficients) and gradient boosting, trained on earlier sends and tested on the most recent 30 %, against client-only and random baselines, with bootstrap intervals, calibration and SHAP.</li>
+    <li><b>A Monte Carlo twin of the funnel.</b> Invitation → acceptance → message → reply, with Bayesian (Beta) parameters for the small stages and company-level over-dispersion; back-tested on six weeks it never saw, then used to compare policies.</li>
+    <li><b>An experiment, sized.</b> Power analysis with design effect for the randomized test that should decide whether targeting is worth it.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec">Findings</h2>
+  <div class="figs">
+    <figure><img src="fig/survival_km.png" alt="Kaplan-Meier curves"><figcaption><b>Fast, or never.</b> 19 % accept within a day, 29 % within three weeks, then the curve flattens. Among those who accept, the median delay is 2.0 days.</figcaption></figure>
+    <figure><img src="fig/model_odds_ratios.png" alt="Odds ratios"><figcaption><b>Who accepts?</b> Managers (38 %) far more than C-suite and founders (21 %); sales people (45 %) more than risk and compliance (22 %). Adjusted odds ratio, C-suite vs managers: 0.46 [0.32–0.67]. Only the client and C-suite effects survive multiple-testing correction.</figcaption></figure>
+    <figure><img src="fig/model_calibration_gain.png" alt="Calibration and gain curves"><figcaption><b>Association is not prediction.</b> Forward-validated AUC 0.62 [0.57–0.67], barely above a model that only knows the client (0.61), and 0.53 inside a campaign. Inviting only the top 20 % would yield 37 [28–46] acceptances per 100 invitations vs 31 at random.</figcaption></figure>
+    <figure><img src="fig/model_shap_importance.png" alt="SHAP importance"><figcaption><b>What the model leans on.</b> The client campaign dominates, then seniority, function and account depth (contacts in the same company). Send hour and bulk sending add nothing.</figcaption></figure>
+    <figure class="full"><img src="fig/twin_backtest_scenarios.png" alt="Twin back-test and scenarios"><figcaption><b>The twin works, and points to volume.</b> Forecast 332 [292–372] acceptances over six unseen weeks; 329 happened, and 5 of the 6 weeks fell inside the 90 % band. Expected replies per month go from 3.9 to 7.8 between 100 and 200 invitations per week. Better targeting, at today's predictive power, moves them far less.</figcaption></figure>
+    <figure><img src="fig/eda_acceptance_by_segment.png" alt="Acceptance by segment"><figcaption><b>Acceptance by segment</b> with Wilson 95 % intervals; cells under 5 are suppressed.</figcaption></figure>
+    <figure><img src="fig/abtest_power.png" alt="Power analysis"><figcaption><b>Next: an experiment, not more modelling.</b> 1,375 invitations per arm to detect +5 points of acceptance, about 16 weeks at the current pace.</figcaption></figure>
+  </div>
+</section>
+
+<section id="twin">
+  <h2 class="sec">Interactive twin</h2>
+  <p>Move the levers: weekly invitations, targeting share and segment mix. The simulator runs in your browser with the parameters fitted in the paper.</p>
+  <div class="embed"><iframe src="twin.html" title="Outreach funnel twin" loading="lazy"></iframe></div>
+  <p class="mono" style="font-size:13px"><a href="twin.html">Open full screen ↗</a></p>
+</section>
+
+<section>
+  <h2 class="sec">Limits</h2>
+  <ul class="plain">
+    <li>Two campaigns over four months: the client effect cannot be generalized to a new client.</li>
+    <li>Acceptance dates are known to the day; job-title categories are coarse; message content was deliberately not exported.</li>
+    <li>These are associations, not causal effects. That is exactly why the next step is a randomized test.</li>
+  </ul>
+  <div class="callout"><b>Data &amp; consent.</b> Both client companies gave written consent to publish the derived dataset and aggregated results; clients appear as client_A and client_C. Built with an AI coding assistant; the questions, assumptions and checks are mine.</div>
+</section>
+
+<footer>© 2026 Maxime Jacovlev · <a href="../../">home</a> · <a href="../ramptwin/">next project: RampTwin →</a></footer>
+</div>
+<nav class="nav" aria-label="Pages"><a href="../../">Home</a><a href="#twin">Twin</a><a href="who-accepts-report.pdf">Paper</a><a class="go" href="https://github.com/maximejacovlev/who-accepts">Code</a></nav>
+</body>
+</html>
