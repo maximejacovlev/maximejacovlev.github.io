@@ -6,19 +6,19 @@
 <title>RampTwin — Maxime Jacovlev</title>
 <meta name="description" content="Simulation-driven design of a modular skate ramp: laminated-plate FEM verified against 3D, landing dynamics, lifetime reliability and a Gaussian-process digital twin.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28h26M29 28V6Q29 28 6 28' fill='none' stroke='%23e0531f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,400;1,500&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a6f23a'/%3E%3Cpath d='M6 25h20M25 25V8Q25 25 8 25' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap wide">
-<a class="crumb" href="../../">← Maxime Jacovlev</a>
+<a class="crumb" href="../../">Maxime Jacovlev</a>
 <header class="poster-h">
-  <div class="label mono" style="color:var(--accent);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase">Project · Personal · Dec 2026</div>
+  <div class="label">Project · Personal · Dec 2026</div>
   <h1>RampTwin: simulation-driven design of a modular skate ramp</h1>
   <p class="sub">A 1.2 m quarter pipe, designed the way I would like to design hardware: parametric CAD in code, a chain of verified models from 1D beams to a 3D solid with every veneer meshed, landing dynamics, lifetime reliability, and a digital twin that answers in under a millisecond.</p>
   <div class="links">
-    <a class="btn primary" href="#twin">Try the twin ↓</a>
+    <a class="btn primary" href="#twin">Try the twin</a>
     <a class="btn" href="ramptwin-report.pdf">Paper (PDF)</a>
     <a class="btn" href="https://github.com/maximejacovlev/ramptwin">Code, CAD &amp; data</a>
   </div>
@@ -75,7 +75,7 @@
   <h2 class="sec">Interactive twin</h2>
   <p>Pick a species, a deck thickness, a stud size and spacing: the Gaussian process answers instantly, with its own uncertainty.</p>
   <div class="embed"><iframe src="twin.html" title="RampTwin" loading="lazy"></iframe></div>
-  <p class="mono" style="font-size:13px"><a href="twin.html">Open full screen ↗</a></p>
+  <p><a href="twin.html">Open full screen</a></p>
 </section>
 
 <section>
@@ -88,8 +88,9 @@
   <div class="callout"><b>How it was built.</b> Python (NumPy, SciPy, scikit-fem, scikit-learn, pymoo, CadQuery). Every input is sourced to a table and page in <a href="https://github.com/maximejacovlev/ramptwin/blob/main/docs/sources.md">docs/sources.md</a>, every number to the script that produced it, and one command regenerates everything.</div>
 </section>
 
-<footer>© 2026 Maxime Jacovlev · <a href="../../">home</a> · <a href="../who-accepts/">next project: Who Accepts? →</a></footer>
+<footer>© 2026 Maxime Jacovlev · <a href="../../">home</a> · <a href="../who-accepts/">next project: Who Accepts?</a></footer>
 </div>
 <nav class="nav" aria-label="Pages"><a href="../../">Home</a><a href="#twin">Twin</a><a href="ramptwin-report.pdf">Paper</a><a class="go" href="https://github.com/maximejacovlev/ramptwin">Code</a></nav>
+<script src="../../assets/count.js?v=6" defer></script>
 </body>
 </html>
