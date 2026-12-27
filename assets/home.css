@@ -51,7 +51,12 @@ canvas{display:block}
 .fly img{--w:calc(clamp(44px,5.8vw,84px)*var(--s));position:absolute;width:var(--w);height:var(--w);padding:calc(var(--w)*.14);left:calc(var(--x)*1% - var(--w)/2);top:calc(var(--y)*1%);transform:rotate(calc(var(--r)*1deg));will-change:transform}
 .fly img.full{padding:0}
 .motion .hero h1 span,.motion .hero h1 em{animation:rise 1s var(--ease) both}
-.motion .hero h1 em{animation-delay:.08s}
+.hero h1 .rest{color:transparent}
+.hero h1 .caret{position:relative}
+.hero h1 .caret::after{content:"";position:absolute;left:.03em;bottom:.12em;width:max(2px,.022em);height:.84em;background:currentColor}
+.hero h1 .caret.end::after{animation:blink 1s step-end 4 both,caret-out .3s 4s both}
+@keyframes blink{50%{opacity:0}}
+@keyframes caret-out{to{visibility:hidden}}
 .motion .portrait{animation:rise 1.2s .15s var(--ease) both}
 @keyframes rise{from{translate:0 44px}}
 
@@ -194,6 +199,8 @@ footer{position:absolute;bottom:26px;font-size:15px;color:#2c3d10;padding:0 var(
   .dots-stage{padding-top:76px;padding-bottom:24px;gap:8px}.dots-head{gap:12px}.dots-text{min-height:112px}
   .charts{gap:14px;margin-bottom:32px}.light .plot{margin-top:22px}.plain .big{padding-top:18px}
   .tools .stage{gap:36px;padding:60px 16px 20px}.tools ul{max-width:none;gap:26px 10px}.tools li{width:30%}.tools li img{width:84%;margin-bottom:12px}.motion .tools li::before{left:8%;width:84%}
+  /* experience rises into view while the tools lift off, so no empty screen in between */
+  .motion .exp{margin-top:calc(170px - 80svh);position:relative;z-index:1}
   .exp{padding:48px var(--pad) 56px}.exp ol{margin-top:24px}.exp ol+h2{margin-top:52px}.exp li{padding:20px 0}
   .contact{min-height:74svh;padding:72px var(--pad) 80px;gap:32px}.contact .links{max-width:310px;gap:14px 30px}
 }

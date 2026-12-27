@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,400;1,500&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/home.css?v=10">
+<link rel="stylesheet" href="assets/home.css?v=11">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'still':'motion')</script>
 </head>
@@ -24,7 +24,21 @@
 <main id="main">
 <section class="hero" id="top">
   <canvas class="pixels" data-field="hero" aria-hidden="true"></canvas>
-  <h1><span class="l1">Hi, I’m Maxime</span><em>Mechanical Engineer</em></h1>
+  <h1 aria-label="Hi, I’m Maxime, Mechanical Engineer"><span class="l1">Hi, I’m Maxime</span><em>Mechanical Engineer</em></h1>
+  <script>
+  /* The job title types itself. Untyped letters stay in place but transparent, so nothing moves. */
+  if (document.documentElement.classList.contains('motion')) (() => {
+    const em = document.querySelector('.hero h1 em'), text = em.textContent, make = c => { const i = document.createElement('i'); i.className = c; return i; };
+    const done = make('typed'), caret = make('caret'), rest = make('rest'); let n = 0;
+    rest.textContent = text; em.replaceChildren(done, caret, rest);
+    const type = () => {
+      done.textContent = text.slice(0, ++n); rest.textContent = text.slice(n);
+      if (n < text.length) setTimeout(type, 65 + Math.random() * 55 + (text[n] === ' ' ? 130 : 0));
+      else caret.classList.add('end');
+    };
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => setTimeout(type, 700));
+  })();
+  </script>
   <img class="portrait" src="assets/img/maxime.webp" width="770" height="1258" alt="Portrait of Maxime Jacovlev, in profile">
   <div class="fly" aria-hidden="true">
     <img src="assets/logos/solidworks.webp" alt="" style="--x:24;--y:47;--s:1.1;--r:-9">
